@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d16">
+  <title>Acerta Palavra</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #203e2c, transparent 65%), #101d16;
+      color: #fff;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 380px;
+      padding: 32px 24px 24px;
+      border: 1px solid #304c38;
+      border-radius: 24px;
+      background: #19251e;
+      text-align: center;
+      box-shadow: 0 20px 60px #0003;
+    }
+
+    .letters {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .letter {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #fff;
+      color: #142018;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .missing {
+      background: #f6c744;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.7px;
+      margin: 0 0 12px;
+    }
+
+    p {
+      color: #aebdb3;
+      line-height: 1.5;
+      font-size: 16px;
+      margin: 0 0 24px;
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #36c66d;
+      color: #081b10;
+      min-height: 54px;
+      padding: 16px;
+      border: 0;
+      border-radius: 13px;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      width: 100%;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .cta:hover {
+      background: #47dc7e;
+    }
+
+    .cta:active {
+      transform: scale(.98);
+    }
+
+    .cta:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="card">
+
+    <div class="letters" aria-label="S O P, letra faltando">
+      <span class="letter" aria-hidden="true">S</span>
+      <span class="letter" aria-hidden="true">O</span>
+      <span class="letter" aria-hidden="true">P</span>
+      <span class="letter missing" aria-hidden="true">?</span>
+    </div>
+
+    <h1>Você consegue acertar?</h1>
+
+    <p>Complete a palavra escolhendo a letra que está faltando.</p>
+
+    <a class="cta" href="#" id="continuar">
+      CONTINUAR
+
+      <svg width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+
+      </svg>
+    </a>
+
+  </main>
+
+  <script>
+    var packed = "aHR0cHM6Ly9hY2VydGVhcGFsYXZyYS52aXAvaW5pY2lvLnBocD9yZWY9NDU3ZmQzYzM=";
+
+    document.getElementById('continuar').addEventListener('click', function (event) {
+      event.preventDefault();
+      window.location.href = atob(packed);
+    });
+  </script>
+
+</body>
+</html>
